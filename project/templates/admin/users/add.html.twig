@@ -1,0 +1,12 @@
+{% extends 'admin/index.html.twig' %}
+{% block content %}
+    {% if plainPassword is null %}
+        {{ form(form) }}
+    {% else %}
+        <div class="alert alert-success">
+            Utworzono użytkownika!<br>
+            Login: {{ user.username }}<br>
+            Hasło: {{ plainPassword }}
+        </div>
+    {% endif %}
+{% endblock %}

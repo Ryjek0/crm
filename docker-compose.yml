@@ -1,0 +1,46 @@
+version: '3'
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --sql_mode="NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASS)
+      - TZ=Europe/Warsaw
+    volumes:
+      - ./storage/mysql:/var/lib/mysql
+    networks:
+      - internal
+      - myadmin
+  www:
+    restart: on-failure
+    platform: linux/x86_64
+    build:
+      context: .
+      dockerfile: services/www/Dockerfile
+    networks:
+      - frontend
+      - internal
+    volumes:
+      - ./project:/var/www/html
+    labels:
+      traefik.enable: 'true'
+      traefik.http.routers.crm.entrypoints: web
+      traefik.http.routers.crm.rule: Host(`crm.docker`)
+      traefik.http.services.crm.loadbalancer.server.port: 80
+      traefik.http.routers.crm.service: crm
+  redis:
+    image: redis:6-alpine
+    restart: on-failure
+    networks:
+      - internal
+    volumes:
+      - ./storage/redis:/data
+networks:
+  internal:
+    internal: true
+  frontend:
+    external: true
+  myadmin:
+    external: true

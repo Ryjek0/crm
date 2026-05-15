@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin{% endblock %}
+{% block body %}
+    <div class="row">
+        <div class="col col-2 card">
+            <div class="card-body d-flex justify-content-center">
+                <div><a href="{{ path('app_admin_users') }}" class="btn btn-primary">Konta użytkowników</a></div>
+            </div>
+        </div>
+        <div class="col card">
+            <div class="card-body">
+                {% block content %}
+
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

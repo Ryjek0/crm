@@ -1,0 +1,14 @@
+storage
+services/www/Dockerfile
+project/vendor
+project/var
+project/bin/*
+!project/bin/console
+project/.env.*.local
+project/.env.local
+project/.env
+project/tokens/*
+**/.git/
+**/.idea
+project/config/secrets/dev
+project/config/secrets/prod/prod.decrypt.private.php

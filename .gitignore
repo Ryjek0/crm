@@ -1,0 +1,6 @@
+.idea
+storage/mysql
+storage/redis
+!storage/mysql/.gitkeep
+!storage/redis/.gitkeep
+.env

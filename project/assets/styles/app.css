@@ -1,0 +1,18 @@
+body {
+    background-color: lightgray;
+}
+.reports-all .col {
+    margin-bottom: 20px;
+}
+.reports-months-all {
+    margin-bottom: 20px;
+}
+/*.status-row {*/
+/*    background-color: lightgray;*/
+/*}*/
+a {
+    text-decoration: none !important;
+}
+
+.reports-all .report-one .fa{
+}

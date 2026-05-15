@@ -1,0 +1,19 @@
+{% extends 'admin/index.html.twig' %}
+{% block content %}
+    <div class="alert alert-success">
+        {% if newUser %}
+            <h4 class="alert-heading">
+                Poprawnie dodano nowego użytkownia!
+            </h4>
+            <p>
+                Nazwa nowego użytkownika: <strong>{{ user.username }}</strong>
+            </p>
+            <hr>
+        {% endif %}
+        <p class="mb-0">
+            Link do wygenerowania hasła:
+            <input type="text" value="{{ activationLink }}" class="form-control">
+        </p>
+
+    </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% set route = app.request.attributes.get('_route') %}
+<nav class="navbar navbar-light navbar-expand-md justify-content-md-center justify-content-start">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ path('index') }}">CRM</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse collapse justify-content-between align-items-center w-100" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                {% if is_granted('reportView') %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ is_route_active('app_base', route) }}" aria-current="page" href="{{ path('app_base') }}">Sprawozdania</a>
+                    </li>
+                {% endif %}
+                {% if is_granted('scheduleView') %}
+                <li class="nav-item">
+                    <a class="nav-link {{ is_route_active('app_schedule', route) }}" aria-current="page" href="{{ path('app_schedule') }}">Harmonogramy</a>
+                </li>
+                {% endif %}
+                {% if is_granted('clientView') %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ is_route_active('app_customers_list', route) }}" aria-current="page" href="{{ path('app_customers_list') }}">Klienci</a>
+                    </li>
+                {% endif %}
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="{{ path('app_add_client') }}" class="btn btn-outline-success" type="submit"><i class="fa-regular fa-id-card"></i> Dodaj klienta</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li data-controller="thememode">
+                            <p class="nav-link dark" data-action="click->thememode#switch" data-thememode-mode-param="dark" data-bs-theme-value="dark"><i class="fa-solid fa-moon"></i> Tryb ciemny</p>
+                            <p class="nav-link light" data-action="click->thememode#switch" data-thememode-mode-param="light" data-bs-theme-value="light"><i class="fa-regular fa-sun"></i> Tryb jasny</p>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="nav-link" href="{{ path('app_logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Wyloguj</a></li>
+                    </ul>
+                </li>
+            </ul>
+{#            {% if is_granted('clientAdd') %}#}
+{#                <div class="d-flex">#}
+{#                    <a  href="{{ path('app_add_client') }}" class="btn btn-outline-success" type="submit">Dodaj klienta</a>#}
+{#                </div>#}
+{#            {% endif %}#}
+
+{#            <div class="d-flex">#}
+{#                <a  href="{{ path('app_logout') }}" class="btn btn-outline-primary" type="submit">Wyloguj</a>#}
+{#            </div>#}
+
+{#            <form class="d-flex">#}
+{#                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">#}
+{#                <button class="btn btn-outline-success" type="submit">Search</button>#}
+{#            </form>#}
+        </div>
+    </div>
+</nav>
